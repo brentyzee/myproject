@@ -1,10 +1,23 @@
-from django.shortcuts import render
+from django.http import JsonResponse
+from django.core.mail import send_mail
+from django.conf import settings
 
-# Create your views here.
-from rest_framework import viewsets
-from .models import Item
-from .serializers import ItemSerializer
+def send_test_email(request):
+    try:
+        send_mail(
+            subject='Django Email Test',
+            message='This is a test \
+        \email from Django.',
+            from_email=settings.EMAIL_HOST_USER,
+            recipient_list=['oclaritbrent2@gmail.com'],
+            fail_silently=False,
+        )
 
-class ItemViewSet(viewsets.ModelViewSet):
-    queryset = Item.objects.all()
-    serializer_class = ItemSerializer
+        return JsonResponse({
+            'message': 'Email sent successfully'
+        })
+
+    except Exception as e:
+        return JsonResponse({
+            'error': str(e)
+        }, status=500)

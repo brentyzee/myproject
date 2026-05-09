@@ -1,10 +1,6 @@
-from django.urls import path, include
-from rest_framework.routers import DefaultRouter
-from .views import ItemViewSet
-
-router = DefaultRouter()
-router.register(r'items', ItemViewSet)
+from django.urls import path
+from .views import send_test_email
 
 urlpatterns = [
-    path('', include(router.urls)),
+    path('send-email/', send_test_email),
 ]
